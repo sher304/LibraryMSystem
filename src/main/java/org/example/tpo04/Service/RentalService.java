@@ -22,9 +22,13 @@ public class RentalService {
     }
 
     public void rentBook(String username, Integer bookId) {
-        User user = userRepository.findByUsername(username).orElseThrow();
-        Book book = bookRepository.findById(bookId).orElseThrow();
-        rentalRepository.save(new Rental(user, book));
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found in DB. Please Logout and Login again."));
+
+        Book book = bookRepository.findById(bookId)
+                .orElseThrow(() -> new IllegalArgumentException("Book ID " + bookId + " not found."));
+        Rental rental = new Rental(user, book);
+        rentalRepository.save(rental);
     }
 
     public List<Rental> getUserRentals(String username) {

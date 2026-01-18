@@ -19,3 +19,4 @@ INSERT INTO Publisher (id, name) VALUES (18, 'ST');
 INSERT INTO Publisher (id, name) VALUES (19, 'TU');
 INSERT INTO Publisher (id, name) VALUES (20, 'UV');
 INSERT INTO Publisher (id, name) VALUES (21, 'VW');
+ALTER TABLE Publisher ALTER COLUMN id RESTART WITH 50;

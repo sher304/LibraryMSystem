@@ -104,6 +104,9 @@ public class Book {
         this.price = price;
     }
 
+    public void setAuthor(Author author) { this.author = author; }
+    public void setPublisher(Publisher publisher) { this.publisher = publisher; }
+
     @Override
     public String toString() {
         return "Book{" +

@@ -55,10 +55,11 @@
             <button type="submit" class="btn btn-primary w-100">Rent Book</button>
           </form>
 
-          <button class="btn btn-warning w-100 mt-2"
-                  sec:authorize="hasRole('PUBLISHER')">
+          <a th:href="@{/publisher/edit/{id}(id=${book.bookID})}"
+             class="btn btn-warning w-100 mt-2"
+             sec:authorize="hasRole('PUBLISHER')">
             Edit Details
-          </button>
+          </a>
         </div>
       </div>
     </div>
