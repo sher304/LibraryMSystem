@@ -10,15 +10,12 @@ import java.util.Set;
 public class Author {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "AuthorID")
+    @Column(name = "id")
     private Integer authorID;
-
-    @Column(name = "FirstName")
+    @Column(name = "first_name")
     private String firstName;
-
-    @Column(name = "LastName")
+    @Column(name = "last_name")
     private String lastName;
-
     @JsonIgnore
     @OneToMany(mappedBy = "author", fetch = FetchType.EAGER)
     private Set<Book> books = new LinkedHashSet<>();

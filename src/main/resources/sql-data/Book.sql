@@ -1,24 +1,22 @@
-insert into Book (title, price, publisher_id)
-values
-('A', 10, 1),
-('B', 10, 1),
-('C', 10, 2),
-('D', 10, 2),
-('E', 10, 3),
-('F', 10, 1),
-('G', 10, 5),
-('H', 10, 5),
-('I', 10, 5),
-('J', 10, 7),
-('K', 10, 7),
-('L', 10, 7),
-('M', 10, 7),
-('N', 10, 7),
-('O', 10, 7),
-('P', 10, 1),
-('Q', 10, 9),
-('R', 10, 9),
-('S', 10, 1),
-('T', 10, 3),
-('U', 10, 12),
-('V', 10, 15);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('A', 10.0, 1, 1);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('B', 10.0, 1, 1);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('C', 10.0, 2, 2);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('D', 10.0, 2, 2);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('E', 10.0, 3, 16);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('F', 10.0, 1, 18);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('G', 10.0, 5, 13);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('H', 10.0, 5, 6);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('I', 10.0, 5, 5);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('J', 10.0, 7, 8);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('K', 10.0, 7, 6);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('L', 10.0, 7, 5);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('M', 10.0, 7, 8);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('N', 10.0, 7, 9);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('O', 10.0, 7, 10);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('P', 10.0, 1, 18);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('Q', 10.0, 9, 17);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('R', 10.0, 9, 13);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('S', 10.0, 1, 15);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('T', 10.0, 3, 20);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('U', 10.0, 12, 19);
+INSERT INTO Book (title, price, publisher_id, author_id) VALUES ('V', 10.0, 15, 4);

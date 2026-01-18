@@ -9,10 +9,11 @@ import java.util.Set;
 @Entity
 public class Publisher {
     @Id
-    @Column(name = "PublisherID")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Integer publisherID;
 
-    @Column(name = "PublisherName")
+    @Column(name = "name")
     private String publisherName;
 
     @Column(name = "Address")

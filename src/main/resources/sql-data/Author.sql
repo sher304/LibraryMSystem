@@ -1,24 +1,22 @@
-insert into Author (first_name)
-values
-('Tom'),
-('Bom'),
-('Nom'),
-('Qom'),
-('Aom'),
-('Wom'),
-('Rom'),
-('Gom'),
-('Pom'),
-('Som'),
-('Dom'),
-('Gom'),
-('Hom'),
-('Jom'),
-('Kom'),
-('Lom'),
-('Mom'),
-('Iom'),
-('Yom'),
-('Xom'),
-('Zom'),
-('Bom');
+INSERT INTO Author (first_name) VALUES ('Tom');
+INSERT INTO Author (first_name) VALUES ('Bom');
+INSERT INTO Author (first_name) VALUES ('Nom');
+INSERT INTO Author (first_name) VALUES ('Qom');
+INSERT INTO Author (first_name) VALUES ('Aom');
+INSERT INTO Author (first_name) VALUES ('Wom');
+INSERT INTO Author (first_name) VALUES ('Rom');
+INSERT INTO Author (first_name) VALUES ('Gom');
+INSERT INTO Author (first_name) VALUES ('Pom');
+INSERT INTO Author (first_name) VALUES ('Som');
+INSERT INTO Author (first_name) VALUES ('Dom');
+INSERT INTO Author (first_name) VALUES ('Gom');
+INSERT INTO Author (first_name) VALUES ('Hom');
+INSERT INTO Author (first_name) VALUES ('Jom');
+INSERT INTO Author (first_name) VALUES ('Kom');
+INSERT INTO Author (first_name) VALUES ('Lom');
+INSERT INTO Author (first_name) VALUES ('Mom');
+INSERT INTO Author (first_name) VALUES ('Iom');
+INSERT INTO Author (first_name) VALUES ('Yom');
+INSERT INTO Author (first_name) VALUES ('Xom');
+INSERT INTO Author (first_name) VALUES ('Zom');
+INSERT INTO Author (first_name) VALUES ('Bom');

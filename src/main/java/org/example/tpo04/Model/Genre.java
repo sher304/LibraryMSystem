@@ -10,10 +10,10 @@ import java.util.Set;
 public class Genre {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "GenreID")
+    @Column(name = "id")
     private Integer id;
 
-    @Column(name = "GenreName")
+    @Column(name = "name")
     private String genreName;
 
     @JsonIgnore

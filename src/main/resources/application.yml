@@ -4,15 +4,18 @@ spring:
   h2:
     console:
       path: /console
+      enabled: true
   datasource:
     url: jdbc:h2:mem:books
     username: se
     password:
+    driverClassName: org.h2.Driver
   jpa:
     show-sql: true
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
     defer-datasource-initialization: true
   sql:
     init:
+      mode: always
       data-locations: classpath:sql-data/*.sql

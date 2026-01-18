@@ -47,8 +47,9 @@ public class Tpo04Application {
 ```java
 package org.example.tpo04.Repository;
 
+import org.example.tpo04.Model.Author;
 import org.springframework.data.repository.CrudRepository;
-import pl.edu.pja.sladan.tpo_14.model.Author;
+
 
 public interface AuthorRepository extends CrudRepository<Author, Integer> {
 }
@@ -61,8 +62,9 @@ public interface AuthorRepository extends CrudRepository<Author, Integer> {
 ```java
 package org.example.tpo04.Repository;
 
+import org.example.tpo04.Model.Book;
 import org.springframework.data.repository.CrudRepository;
-import pl.edu.pja.sladan.tpo_14.model.Book;
+
 
 public interface BookRepository extends CrudRepository<Book, Integer> {
 }
@@ -75,8 +77,8 @@ public interface BookRepository extends CrudRepository<Book, Integer> {
 ```java
 package org.example.tpo04.Repository;
 
+import org.example.tpo04.Model.Genre;
 import org.springframework.data.repository.CrudRepository;
-import pl.edu.pja.sladan.tpo_14.model.Genre;
 
 public interface GenreRepository extends CrudRepository<Genre, Integer> {
 }
@@ -89,10 +91,180 @@ public interface GenreRepository extends CrudRepository<Genre, Integer> {
 ```java
 package org.example.tpo04.Repository;
 
+import org.example.tpo04.Model.Publisher;
 import org.springframework.data.repository.CrudRepository;
-import pl.edu.pja.sladan.tpo_14.model.Publisher;
 
 public interface PublisherRepository extends CrudRepository<Publisher, Integer> {
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Repository/UserRepository.java`
+
+```java
+package org.example.tpo04.Repository;
+
+import org.example.tpo04.Model.User;
+import org.springframework.data.repository.CrudRepository;
+import java.util.Optional;
+
+public interface UserRepository extends CrudRepository<User, Long> {
+    Optional<User> findByUsername(String username);
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Auth/PasswordConfig.java`
+
+```java
+package org.example.tpo04.Auth;
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.argon2.Argon2PasswordEncoder;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.DelegatingPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.crypto.password.Pbkdf2PasswordEncoder;
+import org.springframework.security.crypto.scrypt.SCryptPasswordEncoder;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Configuration
+public class PasswordConfig {
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        Map<String, PasswordEncoder> encoders = new HashMap<>();
+        encoders.put("bcrypt", new BCryptPasswordEncoder());
+        encoders.put("scrypt", SCryptPasswordEncoder.defaultsForSpringSecurity_v5_8());
+        encoders.put("argon2", Argon2PasswordEncoder.defaultsForSpringSecurity_v5_8());
+        encoders.put("pbkdf2", Pbkdf2PasswordEncoder.defaultsForSpringSecurity_v5_8());
+        return new DelegatingPasswordEncoder("bcrypt", encoders);
+    }
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Auth/SecurityConfig.java`
+
+```java
+package org.example.tpo04.Auth;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+        http
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/", "/home", "/register/**", "/css/**", "/js/**").permitAll() // Unregistered access [cite: 11]
+                        .requestMatchers("/admin/**").hasRole("ADMIN")
+                        .requestMatchers("/librarian/**").hasAnyRole("LIBRARIAN", "ADMIN")
+                        .requestMatchers("/publisher/**").hasAnyRole("PUBLISHER", "LIBRARIAN", "ADMIN") // Inheritance [cite: 13]
+                        .anyRequest().authenticated()
+                )
+                .formLogin(form -> form
+                        .loginPage("/login")
+                        .permitAll()
+                )
+                .logout(logout -> logout.permitAll());
+
+        return http.build();
+    }
+
+
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Controller/HomeController.java`
+
+```java
+package org.example.tpo04.Controller;
+
+import org.example.tpo04.Service.BookService;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class HomeController {
+
+    private final BookService bookService;
+
+    public HomeController(BookService bookService) {
+        this.bookService = bookService;
+    }
+
+    @GetMapping("/")
+    public String home(Model model) {
+        model.addAttribute("books", bookService.getBooks());
+        return "home";
+    }
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Controller/RegistrationController.java`
+
+```java
+package org.example.tpo04.Controller;
+
+import org.example.tpo04.Service.RegistrationService;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+@Controller
+@RequestMapping("/register")
+public class RegistrationController {
+    private final RegistrationService registrationService;
+
+    public RegistrationController(RegistrationService registrationService) {
+        this.registrationService = registrationService;
+    }
+
+    @GetMapping("/reader")
+    public String showReaderForm() {
+        return "register-reader";
+    }
+
+    @PostMapping("/reader")
+    public String processReaderRegistration(@RequestParam String username, @RequestParam String password) {
+        registrationService.registerReader(username, password);
+        return "redirect:/login";
+    }
+
+    @GetMapping("/publisher")
+    public String showPublisherForm() {
+        return "register-publisher";
+    }
+
+    @PostMapping("/publisher")
+    public String processPublisherRegistration(@RequestParam String username,
+                                               @RequestParam String password,
+                                               @RequestParam String publisherName,
+                                               @RequestParam String address,
+                                               @RequestParam String country) {
+        registrationService.registerPublisher(username, password, publisherName, address, country);
+        return "redirect:/login";
+    }
 }
 ```
 
@@ -200,6 +372,9 @@ public class Book {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "PublisherID")
     private Publisher publisher;
+
+    @Column(name = "price")
+    private double price;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
@@ -441,10 +616,11 @@ import java.util.Set;
 @Entity
 public class Publisher {
     @Id
-    @Column(name = "PublisherID")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private Integer publisherID;
 
-    @Column(name = "PublisherName")
+    @Column(name = "name")
     private String publisherName;
 
     @Column(name = "Address")
@@ -501,6 +677,53 @@ public class Publisher {
     public String toString() {
         return publisherName + " " + address + " " + country;
     }
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Model/User.java`
+
+```java
+package org.example.tpo04.Model;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "security_user")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(nullable = false)
+    private String password;
+
+    @Column(nullable = false)
+    private String role;
+
+    @OneToOne
+    @JoinColumn(name = "publisher_id")
+    private Publisher publisher;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public String getRole() { return role; }
+    public void setRole(String role) { this.role = role; }
+
+    public Publisher getPublisher() { return publisher; }
+    public void setPublisher(Publisher publisher) { this.publisher = publisher; }
 }
 ```
 
@@ -569,6 +792,68 @@ public class BookService {
         return bookRepository.findById(id).map(bookDtoMapper::map);
     }
 
+}
+```
+
+---
+
+## File: `src/main/java/org/example/tpo04/Service/RegistrationService.java`
+
+```java
+package org.example.tpo04.Service;
+
+import org.example.tpo04.Model.Publisher;
+import org.example.tpo04.Model.User;
+import org.example.tpo04.Repository.PublisherRepository;
+import org.example.tpo04.Repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Random;
+
+@Service
+public class RegistrationService {
+    private final UserRepository userRepository;
+    private final PublisherRepository publisherRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final Random random = new Random();
+
+    public RegistrationService(UserRepository userRepository, PublisherRepository publisherRepository, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.publisherRepository = publisherRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public void registerReader(String username, String rawPassword) {
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(hashPasswordRandomly(rawPassword));
+        user.setRole("ROLE_READER");
+        userRepository.save(user);
+    }
+
+    @Transactional
+    public void registerPublisher(String username, String rawPassword, String publisherName, String address, String country) {
+        Publisher publisher = new Publisher();
+        publisher.setPublisherName(publisherName);
+        publisher.setAddress(address);
+        publisher.setCountry(country);
+        publisherRepository.save(publisher);
+
+        User user = new User();
+        user.setUsername(username);
+        user.setPassword(hashPasswordRandomly(rawPassword));
+        user.setRole("ROLE_PUBLISHER");
+        user.setPublisher(publisher);
+        userRepository.save(user);
+    }
+
+    private String hashPasswordRandomly(String rawPassword) {
+        String[] prefixes = {"{bcrypt}", "{scrypt}", "{argon2}", "{pbkdf2}"};
+        String selectedPrefix = prefixes[random.nextInt(prefixes.length)];
+        return passwordEncoder.encode(selectedPrefix + rawPassword);
+    }
 }
 ```
 

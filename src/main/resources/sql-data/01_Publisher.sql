@@ -1,6 +1,21 @@
-insert into Publisher(id, name) values
-(1,'AB'),(2,'BC'),(3,'CD'),(4,'DE'),(5,'EF'),
-(6,'FG'),(7,'GH'),(8,'HI'),(9,'IK'),(10,'KL'),
-(11,'LM'),(12,'MN'),(13,'NO'),(14,'OP'),(15,'PQ'),
-(16,'QR'),(17,'RS'),(18,'ST'),(19,'TU'),(20,'UV'),
-(21,'VW');
+INSERT INTO Publisher (id, name) VALUES (1, 'AB');
+INSERT INTO Publisher (id, name) VALUES (2, 'BC');
+INSERT INTO Publisher (id, name) VALUES (3, 'CD');
+INSERT INTO Publisher (id, name) VALUES (4, 'DE');
+INSERT INTO Publisher (id, name) VALUES (5, 'EF');
+INSERT INTO Publisher (id, name) VALUES (6, 'FG');
+INSERT INTO Publisher (id, name) VALUES (7, 'GH');
+INSERT INTO Publisher (id, name) VALUES (8, 'HI');
+INSERT INTO Publisher (id, name) VALUES (9, 'IK');
+INSERT INTO Publisher (id, name) VALUES (10, 'KL');
+INSERT INTO Publisher (id, name) VALUES (11, 'LM');
+INSERT INTO Publisher (id, name) VALUES (12, 'MN');
+INSERT INTO Publisher (id, name) VALUES (13, 'NO');
+INSERT INTO Publisher (id, name) VALUES (14, 'OP');
+INSERT INTO Publisher (id, name) VALUES (15, 'PQ');
+INSERT INTO Publisher (id, name) VALUES (16, 'QR');
+INSERT INTO Publisher (id, name) VALUES (17, 'RS');
+INSERT INTO Publisher (id, name) VALUES (18, 'ST');
+INSERT INTO Publisher (id, name) VALUES (19, 'TU');
+INSERT INTO Publisher (id, name) VALUES (20, 'UV');
+INSERT INTO Publisher (id, name) VALUES (21, 'VW');

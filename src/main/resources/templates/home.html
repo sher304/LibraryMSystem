@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Home</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="#">TPO Library</a>
+
+    <div class="d-flex text-white align-items-center">
+      <div sec:authorize="!isAuthenticated()">
+        <a th:href="@{/login}" class="btn btn-outline-light btn-sm">Login</a>
+      </div>
+
+      <div sec:authorize="isAuthenticated()" class="d-flex gap-3 align-items-center">
+        <span>Welcome, <b sec:authentication="name">User</b>!</span>
+        <span class="badge bg-info text-dark" sec:authentication="principal.authorities">Role</span>
+
+        <form th:action="@{/logout}" method="post" class="m-0">
+          <button type="submit" class="btn btn-danger btn-sm">Logout</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="row">
+    <div class="col-12 text-center mb-4">
+      <h1>Welcome to the Library</h1>
+      <p class="lead">Browse our collection of books below.</p>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" th:each="book : ${books}">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title" th:text="${book.title}">Book Title</h5>
+          <h6 class="card-subtitle mb-2 text-muted" th:text="${book.author}">Author Name</h6>
+          <p class="card-text">
+            <strong>Genre:</strong> <span th:text="${book.genres}">Fiction</span><br>
+            <strong>Publisher:</strong> <span th:text="${book.publisher}">Pub Name</span><br>
+            <strong>Year:</strong> <span th:text="${book.publicationYear}">2020</span>
+          </p>
+        </div>
+        <div class="card-footer bg-transparent border-top-0">
+          <form th:action="@{/rent/{id}(id=${book.bookID})}" method="post"
+                sec:authorize="hasAnyRole('READER', 'LIBRARIAN', 'ADMIN')">
+            <button type="submit" class="btn btn-primary w-100">Rent Book</button>
+          </form>
+
+          <button class="btn btn-warning w-100 mt-2"
+                  sec:authorize="hasRole('PUBLISHER')">
+            Edit Details
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

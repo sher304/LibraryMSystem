@@ -9,7 +9,7 @@ import java.util.Set;
 public class Book {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "BookID")
+    @Column(name = "id")
     private Integer bookID;
 
     @Column(name = "Title")
@@ -18,20 +18,23 @@ public class Book {
     @Column(name = "ISBN")
     private String isbn;
 
-    @Column(name = "PublicationYear")
+    @Column(name = "publication_year")
     private Integer publicationYear;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "AuthorID")
+    @JoinColumn(name = "author_id")
     private Author author;
 
     @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "PublisherID")
+    @JoinColumn(name = "publisher_id")
     private Publisher publisher;
+
+    @Column(name = "price")
+    private double price;
 
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
-            name = "BookGenre",
+            name = "book_genre",
             joinColumns = { @JoinColumn(name = "bookID") },
             inverseJoinColumns = { @JoinColumn(name = "genreID") }
     )
@@ -91,6 +94,14 @@ public class Book {
 
     public void setGenres(Set<Genre> genres) {
         this.genres = genres;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
     }
 
     @Override
